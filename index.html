@@ -152,7 +152,7 @@ tbody tr{animation:pop .5s var(--ease) backwards}
 <header>
   <div class="logo"><svg><use href="#spark"/></svg>Curso de Claude</div>
   <nav>
-    <a href="#inicio">Inicio</a><a href="#ia">Conceptos</a><a href="#pasos">Primeros pasos</a><a href="#pedir">Cómo pedir</a><a href="#usos">Usos</a><a href="#responsable">Uso responsable</a><a href="#cierre">Cierre</a>
+    <a href="#inicio">Inicio</a><a href="#ia">Conceptos</a><a href="#cuentas">Primeros pasos</a><a href="#pedir">Cómo pedir</a><a href="#usos">Usos</a><a href="#responsable">Uso responsable</a><a href="#cierre">Cierre</a>
   </nav>
   <a class="go" href="https://claude.ai" target="_blank" rel="noopener">Abrir Claude ↗</a>
   <button id="full" type="button" aria-label="Pantalla completa" title="Pantalla completa (tecla F)">⛶</button>
@@ -202,6 +202,19 @@ tbody tr{animation:pop .5s var(--ease) backwards}
   </div>
 </section>
 
+<section class="slide" id="cuentas">
+  <div class="head"><span class="tag">Primeros pasos</span><h2>Tipos de <em>cuentas</em></h2></div>
+  <div class="grid g3">
+    <div class="card lift rv"><h3>Free</h3><div class="price">US$ 0</div><p>Chat, archivos, búsqueda web, conectores, Skills y hasta 5 proyectos.</p><div class="bars"><i style="--w:8%"></i></div></div>
+    <div class="card lift hot rv" style="--d:.1s"><h3>Pro</h3><div class="price">US$ <span data-count="20">0</span> <small>/mes</small></div><p>Más uso, más modelos e investigación. US$ 17 pagando el año.</p><div class="bars"><i style="--w:20%"></i></div></div>
+    <div class="card lift rv" style="--d:.2s"><h3>Max</h3><div class="price">US$ <span data-count="100">0</span> <small>/mes</small></div><p>5 veces el uso de Pro.</p><div class="bars"><i style="--w:55%"></i></div></div>
+    <div class="card lift rv"><h3>Ultra</h3><div class="price">US$ <span data-count="200">0</span> <small>/mes</small></div><p>10 veces el uso semanal de Pro, para tareas muy largas.</p><div class="bars"><i style="--w:100%"></i></div></div>
+    <div class="card lift rv" style="--d:.1s"><h3>Team</h3><div class="price">Por puesto</div><p>Para equipos: puestos Standard y Premium, con administración central.</p></div>
+    <div class="card lift rv" style="--d:.2s"><h3>Enterprise</h3><div class="price">US$ 20 <small>/puesto + uso</small></div><p>Grandes empresas: seguridad y controles avanzados. Facturación anual.</p></div>
+  </div>
+  <p class="note">Barras: cantidad de uso a modo orientativo. Precios sin impuestos, según claude.com/pricing (diciembre 2026). Pueden cambiar.</p>
+</section>
+
 <section class="slide" id="pasos">
   <div class="head"><span class="tag">Primeros pasos</span><h2>Entrar y <em>abrir un chat</em></h2></div>
   <div class="split">
@@ -214,19 +227,6 @@ tbody tr{animation:pop .5s var(--ease) backwards}
     <ol class="steps rv"><li>Tocá el <b>+</b> del cuadro de mensaje.</li><li>Elegí <b>Subir</b> (Ctrl + U).</li><li>También podés arrastrar el archivo al chat.</li><li>Sirve con PDF, Word, Excel, imágenes y fotos.</li></ol>
   </div>
 <div class="card rv" id="qr-claude" style="text-align:center"><h3>Entrá ahora a Claude</h3><p>Escaneá el código con la cámara del celular, o tocalo.</p><a href="https://claude.ai" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="Código QR que abre claude.ai" style="width:min(260px,100%);margin:12px auto;display:block;border-radius:14px;border:1px solid var(--line)"></a><p><b>claude.ai</b></p></div>
-</section>
-
-<section class="slide" id="cuentas">
-  <div class="head"><span class="tag">Primeros pasos</span><h2>Tipos de <em>cuentas</em></h2></div>
-  <div class="grid g3">
-    <div class="card lift rv"><h3>Free</h3><div class="price">US$ 0</div><p>Chat, archivos, búsqueda web, conectores, Skills y hasta 5 proyectos.</p><div class="bars"><i style="--w:8%"></i></div></div>
-    <div class="card lift hot rv" style="--d:.1s"><h3>Pro</h3><div class="price">US$ <span data-count="20">0</span> <small>/mes</small></div><p>Más uso, más modelos e investigación. US$ 17 pagando el año.</p><div class="bars"><i style="--w:20%"></i></div></div>
-    <div class="card lift rv" style="--d:.2s"><h3>Max</h3><div class="price">US$ <span data-count="100">0</span> <small>/mes</small></div><p>5 veces el uso de Pro.</p><div class="bars"><i style="--w:55%"></i></div></div>
-    <div class="card lift rv"><h3>Ultra</h3><div class="price">US$ <span data-count="200">0</span> <small>/mes</small></div><p>10 veces el uso semanal de Pro, para tareas muy largas.</p><div class="bars"><i style="--w:100%"></i></div></div>
-    <div class="card lift rv" style="--d:.1s"><h3>Team</h3><div class="price">Por puesto</div><p>Para equipos: puestos Standard y Premium, con administración central.</p></div>
-    <div class="card lift rv" style="--d:.2s"><h3>Enterprise</h3><div class="price">US$ 20 <small>/puesto + uso</small></div><p>Grandes empresas: seguridad y controles avanzados. Facturación anual.</p></div>
-  </div>
-  <p class="note">Barras: cantidad de uso a modo orientativo. Precios sin impuestos, según claude.com/pricing (diciembre 2026). Pueden cambiar.</p>
 </section>
 
 <section class="slide" id="pedir">
