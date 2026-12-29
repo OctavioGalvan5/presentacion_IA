@@ -438,6 +438,21 @@ $('#effort').oninput=setEff;setEff();
 const tk=()=>{const p=$('#tk-in').value.match(/ ?[\p{L}]{1,5}| ?\p{N}{1,3}|[^\s\p{L}\p{N}]/gu)||[],o=$('#tk-out');o.innerHTML='';p.slice(0,200).forEach(x=>{const e=document.createElement('span');e.textContent=x.trim();o.append(e)});$('#tk-n').textContent=p.length+' tokens aprox.'};
 $('#tk-in').oninput=tk;tk();
 
+// Navegar con flechas (también Re Pág / Av Pág de un control remoto).
+// Si el módulo no entra entero en la pantalla, primero lo recorre y después salta.
+addEventListener('keydown',e=>{
+  const dir=['ArrowDown','PageDown'].includes(e.key)?1:['ArrowUp','PageUp'].includes(e.key)?-1:0;
+  if(!dir||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.closest('input,textarea,select'))return;
+  e.preventDefault();
+  const top=88,mods=$$('section.slide');
+  let i=0;mods.forEach((m,k)=>{if(m.getBoundingClientRect().top<=top+8)i=k});
+  const r=mods[i].getBoundingClientRect(),step=(innerHeight-top)*.8;
+  const rest=dir>0?r.bottom-innerHeight:top-r.top;
+  if(rest>8)return scrollBy({top:dir*Math.min(step,rest+16),behavior:'smooth'});
+  const t=mods[Math.max(0,Math.min(mods.length-1,i+dir))];
+  scrollTo({top:scrollY+t.getBoundingClientRect().top-top,behavior:'smooth'});
+});
+
 // Pantalla completa (botón o tecla F)
 const full=$('#full'),root=document.documentElement;
 const toggleFull=()=>document.fullscreenElement?document.exitFullscreen():root.requestFullscreen().catch(()=>{});
